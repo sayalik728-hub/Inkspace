@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | InkSpace</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">i</span> InkSpace</a><button
+            class="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-links"><a href="index.html">Home</a><a class="active" href="login.html">Login</a><a
+                href="register.html">Register</a></nav>
+    </header>
+    <main class="auth-wrap">
+        <section class="auth-side"><span class="eyebrow">WELCOME BACK</span>
+            <h1>Good ideas<br>bring us <em>together.</em></h1>
+            <p>Sign in to continue reading, sharing, and creating stories.</p>
+            <div class="quote-mark">“</div>
+            <p class="quote">The world is shaped by the stories we choose to tell.</p>
+        </section>
+        <section class="auth-card"><span class="eyebrow">YOUR INKSPACE ACCOUNT</span>
+            <h2>Log in</h2>
+            <p class="muted">Welcome back. We've missed your words.</p>
+            <form id="loginForm"><label for="loginEmail">Email address</label><input id="loginEmail" type="email"
+                    placeholder="you@example.com" required><label for="loginPassword">Password</label><input
+                    id="loginPassword" type="password" placeholder="Enter your password" required><button
+                    class="btn btn-primary full" type="submit">Log in <span>→</span></button>
+                <p class="form-message" id="loginMessage"></p>
+            </form>
+            <p class="auth-switch">New to InkSpace? <a href="register.html">Create an account</a></p>
+        </section>
+    </main>
+    <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">i</span> InkSpace</a><span>©
+            <span id="year"></span> InkSpace</span></footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
