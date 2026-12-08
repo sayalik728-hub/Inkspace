@@ -1,49 +1,145 @@
-# InkSpace – Responsive Blog Application
+# InkSpace – Full Stack Blog Application
 
-A responsive multi-page blog application built with **HTML, CSS and Vanilla JavaScript**.
+InkSpace is a responsive Full Stack Blog Application that allows users to register, log in, create blog posts, view published stories, and manage their own blogs.
 
-## Pages included
-1. **Home** – landing page with sample stories and community call-to-action.
-2. **Login** – sign in with a registered email and password.
-3. **Register** – create a user account.
-4. **Dashboard** – view your published stories and delete your own posts.
-5. **Create Blog** – write and publish a story with title, category, description and content.
+This project is built using HTML, CSS, JavaScript, Node.js, Express.js, and MySQL.
 
 ## Features
-- Responsive layout for desktop, tablet and mobile.
-- Mobile navigation menu.
-- Registration and login form validation.
-- Browser `localStorage` used to save demo users, login session and blog posts.
-- Create and delete blog posts.
-- Three sample posts appear on the home page.
 
-## How to run
-1. Extract the ZIP file.
-2. Open the `Frontend_Blog_Application` folder in Visual Studio Code.
-3. Open `index.html` in your browser, or use the **Live Server** extension in VS Code.
-4. Register a new account, log in, open **Create a blog**, and publish a story.
-5. Open **Dashboard** to see and manage your stories.
+- User Registration and Login
+- Secure Password Hashing using bcrypt
+- JWT-based User Authentication
+- Create and Publish Blog Posts
+- View All Published Blogs
+- View Individual Blog Details
+- Personal User Dashboard
+- View Your Own Blog Posts
+- Delete Your Own Blog Posts
+- Responsive User Interface
+- MySQL Database Integration
 
-## Project structure
+## Technologies Used
+
+**Frontend:**
+- HTML5
+- CSS3
+- JavaScript
+
+**Backend:**
+- Node.js
+- Express.js
+- REST API
+
+**Database:**
+- MySQL
+
+**Authentication & Security:**
+- bcryptjs
+- JSON Web Token (JWT)
+
+## Project Structure
+
 ```text
-Frontend_Blog_Application/
-├── index.html
-├── login.html
-├── register.html
-├── dashboard.html
-├── create-blog.html
-├── css/
-│   └── style.css
-├── js/
-│   └── app.js
-└── README.md
+InkSpace/
+│
+├── Frontend_Blog_Application/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── create-blog.html
+│   ├── blog-details.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── blogController.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── blogRoutes.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+│
+└── Readme.md
 ```
 
-## Important note
-This is a front-end learning/demo project. Account details and posts are stored only in the current browser using `localStorage`. It is not a production authentication system and does not use a backend or database. Do not use a real or reused password.
+## Database
 
-## Objective coverage
-- Set up local development environment: VS Code + browser (Live Server recommended).
-- Learn and apply HTML, CSS and JavaScript basics.
-- Design a responsive Blog Application interface.
-- Create Home, Login, Register, Dashboard and Create Blog pages.
+The application uses MySQL to store:
+
+- User information
+- Blog posts
+- Blog author and user relationships
+
+Passwords are hashed before being stored in the database.
+
+## How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sayalik728-hub/Inkspace.git
+```
+
+### 2. Install Backend Dependencies
+
+```bash
+cd Inkspace/backend
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the backend folder and configure your MySQL database credentials and JWT secret.
+
+Do not upload your `.env` file to GitHub.
+
+### 4. Start the Backend Server
+
+```bash
+npm start
+```
+
+The backend server runs on:
+
+```text
+http://localhost:5000
+```
+
+### 5. Run the Frontend
+
+Open the `Frontend_Blog_Application` folder in Visual Studio Code.
+
+Run `index.html` using the Live Server extension.
+
+Make sure the backend server and MySQL service are running.
+
+## Learning Outcomes
+
+Through this project, I learned:
+
+- How frontend and backend communicate using APIs.
+- How to connect a Node.js application with MySQL.
+- How to implement user authentication.
+- How to use JWT for protected routes.
+- How to perform database operations using SQL.
+- How to build and test REST APIs.
+- How to manage blog posts using CRUD operations.
+
+## GitHub Repository
+
+[InkSpace – Full Stack Blog Application](https://github.com/sayalik728-hub/Inkspace)
+
+---
+
+**Developed as a learning project to improve practical Full Stack Web Development skills.**
