@@ -67,6 +67,34 @@ const getMyBlogs = async (req, res) => {
     }
 };
 
+// GET SINGLE BLOG DETAILS
+const getBlogById = async (req, res) => {
+    try {
+        const [blogs] = await db.query(
+            `SELECT blogs.*, users.name AS author
+             FROM blogs
+             JOIN users ON blogs.user_id = users.id
+             WHERE blogs.id = ?`,
+            [req.params.id]
+        );
+
+        if (blogs.length === 0) {
+            return res.status(404).json({
+                message: "Blog not found"
+            });
+        }
+
+        res.json(blogs[0]);
+
+    } catch (error) {
+        console.error("Get Single Blog Error:", error);
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+};
+
+
 // DELETE BLOG
 const deleteBlog = async (req, res) => {
     try {
@@ -93,5 +121,6 @@ module.exports = {
     createBlog,
     getBlogs,
     getMyBlogs,
+    getBlogById,
     deleteBlog
 };

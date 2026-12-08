@@ -6,6 +6,7 @@ const {
     createBlog,
     getBlogs,
     getMyBlogs,
+    getBlogById,
     deleteBlog
 } = require("../controllers/blogController");
 
@@ -19,6 +20,9 @@ router.get("/", getBlogs);
 
 // Get logged-in user's blogs
 router.get("/my-blogs", authMiddleware, getMyBlogs);
+
+// Get single blog details
+router.get("/:id", getBlogById);
 
 // Delete a blog
 router.delete("/:id", authMiddleware, deleteBlog);

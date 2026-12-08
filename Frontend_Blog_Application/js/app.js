@@ -46,6 +46,9 @@ async function renderHome() {
                 <div class="blog-meta">
                     By ${escapeHTML(p.author)}
                 </div>
+                <a href="blog-details.html?id=${encodeURIComponent(p.id)}" class="read-more">
+    Read More →
+</a>
             </article>
         `).join('');
 
@@ -237,7 +240,11 @@ async function renderDashboard() {
                     <span class="category">${escapeHTML(p.category)}</span>
                     <h3>${escapeHTML(p.title)}</h3>
                     <p>${escapeHTML(p.created_at)} · ${escapeHTML(p.excerpt || '')}</p>
+                    <a href="blog-details.html?id=${encodeURIComponent(p.id)}" class="read-more">
+    View Details →
+</a>
                 </div>
+
                 <button class="delete-btn" data-id="${escapeHTML(p.id)}">Delete</button>
             </article>
         `).join('');
@@ -285,5 +292,58 @@ target.querySelectorAll('.delete-btn').forEach(btn => {
     }
 }
 
+async function renderBlogDetails() {
+    const target = document.getElementById('blogDetails');
+
+    if (!target) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const blogId = params.get('id');
+
+    if (!blogId) {
+        target.innerHTML = '<p>Blog ID not found.</p>';
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`
+        );
+
+        const blog = await response.json();
+
+        if (!response.ok) {
+            target.innerHTML = '<p>Blog not found.</p>';
+            return;
+        }
+
+        target.innerHTML = `
+            <article class="blog-card">
+                <span class="category">
+                    ${escapeHTML(blog.category)}
+                </span>
+
+                <h1>${escapeHTML(blog.title)}</h1>
+
+                <div class="blog-meta">
+                    By ${escapeHTML(blog.author)}
+                    · ${escapeHTML(blog.created_at)}
+                </div>
+
+                <p>${escapeHTML(blog.excerpt || '')}</p>
+
+                <div class="blog-content" style="white-space: pre-wrap; line-height: 1.8;">
+                    ${escapeHTML(blog.content)}
+                </div>
+            </article>
+        `;
+
+    } catch (error) {
+        console.error('Blog Details Error:', error);
+        target.innerHTML = '<p>Unable to connect to server.</p>';
+    }
+}
+
+
 function setupLogout() { const btn = document.getElementById('logoutBtn'); if (btn) btn.addEventListener('click', () => { localStorage.removeItem(SESSION_KEY); location.href = 'index.html' }) }
-document.addEventListener('DOMContentLoaded', () => { setupMenu(); renderHome(); setupRegister(); setupLogin(); setupBlogForm(); renderDashboard(); setupLogout(); const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear() });
+document.addEventListener('DOMContentLoaded', () => { setupMenu(); renderHome(); setupRegister(); setupLogin(); setupBlogForm(); renderDashboard();  renderBlogDetails(); setupLogout(); const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear() });
