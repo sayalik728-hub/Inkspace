@@ -11,7 +11,30 @@
   </header>
   <main>
     <section class="hero"><div class="hero-copy"><span class="eyebrow">A PLACE FOR YOUR IDEAS</span><h1>Stories worth<br><em>sharing.</em></h1><p>Discover fresh perspectives, thoughtful ideas, and stories from people who love to write.</p><div class="hero-actions"><a class="btn btn-primary" href="#latest">Explore stories <span>→</span></a><a class="text-link" href="register.html">Join our community</a></div></div><div class="hero-art"><div class="art-circle"></div><div class="art-card"><span class="art-tag">THE WEEKLY EDIT</span><div class="art-lines"></div><div class="art-lines short"></div><div class="art-scribble">Ideas<br>in bloom.</div><span class="art-footer">READ · WRITE · REPEAT</span></div><span class="floating-note">Your next<br>chapter starts here ✦</span></div></section>
-    <section class="section" id="latest"><div class="section-heading"><div><span class="eyebrow">FROM THE COMMUNITY</span><h2>Latest stories</h2></div><span class="muted">A little inspiration for your day.</span></div><div class="blog-grid" id="homeBlogs"></div></section>
+    <section class="section" id="latest"><div class="section-heading"><div><span class="eyebrow">FROM THE COMMUNITY</span><h2>Latest stories</h2></div><span class="muted">A little inspiration for your day.</span></div>
+      
+<div class="blog-filters">
+    <input
+        type="text"
+        id="searchBlog"
+        placeholder="Search blogs by title..."
+    >
+
+    <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Technology">Technology</option>
+        <option value="Travel">Travel</option>
+        <option value="Lifestyle">Lifestyle</option>
+        <option value="Education">Education</option>
+        <option value="Personal Growth">Personal Growth</option>
+        <option value="Creativity">Creativity</option>
+    </select>
+</div>
+
+      
+      
+      
+      <div class="blog-grid" id="homeBlogs"></div></section>
     <section class="join-banner"><div><span class="eyebrow">HAVE A STORY TO TELL?</span><h2>Your voice belongs here.</h2><p>Create an account and publish your first story.</p></div><a class="btn btn-light" href="register.html">Start writing <span>→</span></a></section>
   </main>
   <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">i</span> InkSpace</a><span>Made for curious minds. © <span id="year"></span> InkSpace</span></footer>

@@ -15,16 +15,14 @@ function escapeHTML(value) { return String(value).replace(/[&<>"']/g, c => ({ '&
 function requireLogin() { if (!currentUser()) { location.href = 'login.html'; return false } return true }
 function setupMenu() { const toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('.nav-links'); if (toggle && nav) toggle.addEventListener('click', () => nav.classList.toggle('open')) }
 
+
 async function renderHome() {
     const target = document.getElementById('homeBlogs');
 
     if (!target) return;
 
     try {
-        const response = await fetch(
-            'http://localhost:5000/api/blogs'
-        );
-
+        const response = await fetch('http://localhost:5000/api/blogs');
         const posts = await response.json();
 
         if (!response.ok) {
@@ -32,25 +30,56 @@ async function renderHome() {
             return;
         }
 
-        if (!posts.length) {
-            target.innerHTML =
-                '<p>No blogs published yet. Be the first to share a story!</p>';
-            return;
+        // Latest blogs first
+        const allPosts = posts.slice().reverse();
+
+        // Search and Category Filter
+        const searchInput = document.getElementById('searchBlog');
+        const categorySelect = document.getElementById('categoryFilter');
+
+        function displayBlogs() {
+            const searchText = searchInput.value.trim().toLowerCase();
+            const selectedCategory = categorySelect.value;
+
+            const filteredPosts = allPosts.filter(post => {
+                const matchesSearch =
+                    post.title.toLowerCase().includes(searchText) ||
+                    (post.excerpt || '').toLowerCase().includes(searchText) ||
+                    (post.author || '').toLowerCase().includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === 'All' ||
+                    post.category === selectedCategory;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            if (filteredPosts.length === 0) {
+                target.innerHTML = '<p>No matching blogs found.</p>';
+                return;
+            }
+
+            target.innerHTML = filteredPosts.map(p => `
+                <article class="blog-card">
+                    <span class="category">${escapeHTML(p.category)}</span>
+                    <h3>${escapeHTML(p.title)}</h3>
+                    <p>${escapeHTML(p.excerpt || '')}</p>
+                    <div class="blog-meta">
+                        By ${escapeHTML(p.author)}
+                    </div>
+                    <a href="blog-details.html?id=${encodeURIComponent(p.id)}" class="read-more">
+                        Read More →
+                    </a>
+                </article>
+            `).join('');
         }
 
-        target.innerHTML = posts.slice().reverse().map(p => `
-            <article class="blog-card">
-                <span class="category">${escapeHTML(p.category)}</span>
-                <h3>${escapeHTML(p.title)}</h3>
-                <p>${escapeHTML(p.excerpt || '')}</p>
-                <div class="blog-meta">
-                    By ${escapeHTML(p.author)}
-                </div>
-                <a href="blog-details.html?id=${encodeURIComponent(p.id)}" class="read-more">
-    Read More →
-</a>
-            </article>
-        `).join('');
+        // Listen for user input
+        searchInput.addEventListener('input', displayBlogs);
+        categorySelect.addEventListener('change', displayBlogs);
+
+        // Display all blogs initially
+        displayBlogs();
 
     } catch (error) {
         console.error('Home Page Error:', error);

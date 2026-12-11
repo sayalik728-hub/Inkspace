@@ -754,3 +754,36 @@ p {
         gap: 15px
     }
 }
+/* Blog Search and Category Filter */
+.blog-filters {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.blog-filters input,
+.blog-filters select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+}
+
+.blog-filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.blog-filters select {
+    min-width: 200px;
+    cursor: pointer;
+}
+
+.blog-filters input:focus,
+.blog-filters select:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 5px rgba(108, 99, 255, 0.2);
+}
