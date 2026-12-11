@@ -142,9 +142,7 @@ function setupLogin() {
     });
 }
 
-
-
-function setupBlogForm() {
+async function setupBlogForm() {
     const form = document.getElementById('blogForm');
 
     if (!form) return;
@@ -153,15 +151,15 @@ function setupBlogForm() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const token = getData(TOKEN_KEY, null);
-        const msg = document.getElementById('blogMessage');
-
         const blogData = {
             title: document.getElementById('blogTitle').value.trim(),
             category: document.getElementById('blogCategory').value,
             excerpt: document.getElementById('blogExcerpt').value.trim(),
             content: document.getElementById('blogContent').value.trim()
         };
+
+        const token = getData(TOKEN_KEY, null);
+        const msg = document.getElementById('blogMessage');
 
         try {
             const response = await fetch('http://localhost:5000/api/blogs', {
@@ -176,12 +174,11 @@ function setupBlogForm() {
             const data = await response.json();
 
             if (!response.ok) {
-                msg.textContent = data.message || 'Blog publishing failed';
+                msg.textContent = data.message || 'Unable to publish blog.';
                 return;
             }
 
             msg.textContent = 'Blog published successfully!';
-
             form.reset();
 
             setTimeout(() => {
@@ -190,6 +187,114 @@ function setupBlogForm() {
 
         } catch (error) {
             console.error('Create Blog Error:', error);
+            msg.textContent = 'Unable to connect to server.';
+        }
+    });
+}
+
+
+
+async function setupEditBlogForm() {
+    const form = document.getElementById('editBlogForm');
+
+    if (!form) return;
+    if (!requireLogin()) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const blogId = params.get('id');
+
+    const msg = document.getElementById('editBlogMessage');
+    const token = getData(TOKEN_KEY, null);
+
+    if (!blogId) {
+        msg.textContent = 'Blog ID not found.';
+        form.querySelector('button[type="submit"]').disabled = true;
+        return;
+    }
+
+    // Load existing blog details
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`
+        );
+
+        const blog = await response.json();
+
+        if (!response.ok) {
+            msg.textContent = blog.message || 'Blog not found.';
+            form.querySelector('button[type="submit"]').disabled = true;
+            return;
+        }
+
+        // Check blog ownership
+        const myBlogsResponse = await fetch(
+            'http://localhost:5000/api/blogs/my-blogs',
+            {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            }
+        );
+
+        const myBlogs = await myBlogsResponse.json();
+
+        if (!myBlogsResponse.ok ||
+            !myBlogs.some(p => String(p.id) === String(blogId))) {
+            msg.textContent = 'You cannot edit this blog.';
+            form.querySelector('button[type="submit"]').disabled = true;
+            return;
+        }
+
+        document.getElementById('editBlogTitle').value = blog.title;
+        document.getElementById('editBlogCategory').value = blog.category;
+        document.getElementById('editBlogExcerpt').value = blog.excerpt || '';
+        document.getElementById('editBlogContent').value = blog.content;
+
+    } catch (error) {
+        console.error('Load Blog Error:', error);
+        msg.textContent = 'Unable to load blog details.';
+        return;
+    }
+
+    // Update blog
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const blogData = {
+            title: document.getElementById('editBlogTitle').value.trim(),
+            category: document.getElementById('editBlogCategory').value,
+            excerpt: document.getElementById('editBlogExcerpt').value.trim(),
+            content: document.getElementById('editBlogContent').value.trim()
+        };
+
+        try {
+            const response = await fetch(
+                `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(blogData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                msg.textContent = data.message || 'Blog update failed.';
+                return;
+            }
+
+            msg.textContent = 'Blog updated successfully!';
+
+            setTimeout(() => {
+                location.href = 'dashboard.html';
+            }, 1000);
+
+        } catch (error) {
+            console.error('Update Blog Error:', error);
             msg.textContent = 'Unable to connect to server.';
         }
     });
@@ -246,6 +351,7 @@ async function renderDashboard() {
                 </div>
 
                 <button class="delete-btn" data-id="${escapeHTML(p.id)}">Delete</button>
+                <a href="edit-blog.html?id=${encodeURIComponent(p.id)}" class="text-link">Edit</a>
             </article>
         `).join('');
 
@@ -345,5 +451,16 @@ async function renderBlogDetails() {
 }
 
 
-function setupLogout() { const btn = document.getElementById('logoutBtn'); if (btn) btn.addEventListener('click', () => { localStorage.removeItem(SESSION_KEY); location.href = 'index.html' }) }
-document.addEventListener('DOMContentLoaded', () => { setupMenu(); renderHome(); setupRegister(); setupLogin(); setupBlogForm(); renderDashboard();  renderBlogDetails(); setupLogout(); const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear() });
+function setupLogout() {
+    const btn = document.getElementById('logoutBtn');
+
+    if (btn) {
+        btn.addEventListener('click', () => {
+            localStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(TOKEN_KEY);
+
+            location.href = 'index.html';
+        });
+    }
+}
+document.addEventListener('DOMContentLoaded', () => { setupMenu(); renderHome(); setupRegister(); setupLogin(); setupBlogForm();  setupEditBlogForm(); renderDashboard();  renderBlogDetails(); setupLogout(); const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear() });

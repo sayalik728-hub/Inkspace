@@ -94,6 +94,51 @@ const getBlogById = async (req, res) => {
     }
 };
 
+// UPDATE BLOG
+const updateBlog = async (req, res) => {
+    try {
+        const { title, category, excerpt, content } = req.body;
+        const blogId = req.params.id;
+        const userId = req.user.id;
+
+        if (!title || !category || !content) {
+            return res.status(400).json({
+                message: "Title, category and content are required"
+            });
+        }
+
+        // Check whether the blog belongs to logged-in user
+        const [blogs] = await db.query(
+            "SELECT id FROM blogs WHERE id = ? AND user_id = ?",
+            [blogId, userId]
+        );
+
+        if (blogs.length === 0) {
+            return res.status(404).json({
+                message: "Blog not found or unauthorized"
+            });
+        }
+
+        // Update blog details
+        await db.query(
+            `UPDATE blogs
+             SET title = ?, category = ?, excerpt = ?, content = ?
+             WHERE id = ? AND user_id = ?`,
+            [title, category, excerpt, content, blogId, userId]
+        );
+
+        res.json({
+            message: "Blog updated successfully"
+        });
+
+    } catch (error) {
+        console.error("Update Blog Error:", error);
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
+};
+
 
 // DELETE BLOG
 const deleteBlog = async (req, res) => {
@@ -122,5 +167,6 @@ module.exports = {
     getBlogs,
     getMyBlogs,
     getBlogById,
+    updateBlog,
     deleteBlog
 };
