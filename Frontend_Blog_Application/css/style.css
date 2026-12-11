@@ -787,3 +787,35 @@ p {
     border-color: #6c63ff;
     box-shadow: 0 0 5px rgba(108, 99, 255, 0.2);
 }
+/* User Profile Section */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #f0edff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.profile-info h2 {
+    margin: 8px 0;
+}
+
+.profile-info p {
+    color: #777;
+    margin: 0;
+}

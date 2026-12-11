@@ -337,6 +337,12 @@ async function renderDashboard() {
 
     const user = currentUser();
     const token = getData(TOKEN_KEY, null);
+    // Display User Profile
+document.getElementById('profileName').textContent =
+    user.name || 'User';
+
+document.getElementById('profileEmail').textContent =
+    user.email || 'Email not available';
 
     document.getElementById('welcomeText').textContent =
         `Welcome, ${user.name}. Keep sharing your ideas.`;
