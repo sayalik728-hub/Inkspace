@@ -819,3 +819,44 @@ p {
     color: #777;
     margin: 0;
 }
+/* Final Mobile Improvements */
+@media (max-width: 520px) {
+
+    .profile-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .profile-info {
+        min-width: 0;
+    }
+
+    .profile-info p {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .blog-filters {
+        flex-direction: column;
+    }
+
+    .blog-filters input,
+    .blog-filters select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Match search focus with InkSpace theme */
+.blog-filters input:focus,
+.blog-filters select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #a33c6112;
+}
