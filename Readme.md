@@ -158,19 +158,19 @@ http://localhost:5000
 ## Project Screenshots
 
 ### Home Page
-![Home Page](Frontend_Blog_Application/Screenshots/Screenshot 2026-12-12 133236.png)
+![Home Page](Frontend_Blog_Application/Screenshots/home.png)
 
 ### Register Page
-![Register Page](Frontend_Blog_Application/Screenshots/Screenshot 2026-12-12 133519.png)
+![Register Page](Frontend_Blog_Application/Screenshots/register.png)
 
 ### Login Page
-![Login Page](Frontend_Blog_Application/Screenshots/Screenshot 2026-12-12 133551.png)
+![Login Page](Frontend_Blog_Application/Screenshots/login.png)
 
 ### User Dashboard
-![Dashboard](Frontend_Blog_Application/Screenshots/Screenshot 2026-12-12 133617.png)
+![Dashboard](Frontend_Blog_Application/Screenshots/dashboard.png)
 
 ### Blog Details
-![Blog Details](Frontend_Blog_Application/Screenshots/Screenshot 2026-12-12 133642.png)
+![Blog Details](Frontend_Blog_Application/Screenshots/blog-details.png)
 
 
 
