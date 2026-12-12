@@ -17,7 +17,12 @@ app.use("/api/blogs", blogRoutes);
 app.get("/", (req, res) => {
     res.send("InkSpace Backend is running!");
 });
-
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "OK",
+        message: "InkSpace server is healthy"
+    });
+});
 async function startServer() {
     try {
         const connection = await db.getConnection();
@@ -26,9 +31,11 @@ async function startServer() {
 
         connection.release();
 
-        app.listen(process.env.PORT || 5000, () => {
-            console.log("Server running on port 5000");
-        });
+       const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
     } catch (error) {
         console.log("Database Connection Failed:", error.message);
