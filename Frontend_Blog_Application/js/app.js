@@ -22,7 +22,7 @@ async function renderHome() {
     if (!target) return;
 
     try {
-        const response = await fetch('http://localhost:5000/api/blogs');
+        const response = await fetch('https://inkspace-production.up.railway.app/api/blogs');
         const posts = await response.json();
 
         if (!response.ok) {
@@ -100,7 +100,7 @@ function setupRegister() {
         const msg = document.getElementById('registerMessage');
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/register', {
+            const response = await fetch('https://inkspace-production.up.railway.app/api/auth/register', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -142,7 +142,7 @@ function setupLogin() {
         const msg = document.getElementById('loginMessage');
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch('https://inkspace-production.up.railway.app/api/auth/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -191,7 +191,7 @@ async function setupBlogForm() {
         const msg = document.getElementById('blogMessage');
 
         try {
-            const response = await fetch('http://localhost:5000/api/blogs', {
+            const response = await fetch('https://inkspace-production.up.railway.app/api/blogs', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -244,7 +244,7 @@ async function setupEditBlogForm() {
     // Load existing blog details
     try {
         const response = await fetch(
-            `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`
+            `https://inkspace-production.up.railway.app/api/blogs/${encodeURIComponent(blogId)}`
         );
 
         const blog = await response.json();
@@ -257,7 +257,7 @@ async function setupEditBlogForm() {
 
         // Check blog ownership
         const myBlogsResponse = await fetch(
-            'http://localhost:5000/api/blogs/my-blogs',
+            'https://inkspace-production.up.railway.app/api/blogs/my-blogs',
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -298,7 +298,7 @@ async function setupEditBlogForm() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`,
+                `https://inkspace-production.up.railway.app/api/blogs/${encodeURIComponent(blogId)}`,
                 {
                     method: 'PUT',
                     headers: {
@@ -349,7 +349,7 @@ document.getElementById('profileEmail').textContent =
 
     try {
         const response = await fetch(
-            'http://localhost:5000/api/blogs/my-blogs',
+            'https://inkspace-production.up.railway.app/api/blogs/my-blogs',
             {
                 method: 'GET',
                 headers: {
@@ -399,7 +399,7 @@ target.querySelectorAll('.delete-btn').forEach(btn => {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/blogs/${btn.dataset.id}`,
+                `https://inkspace-production.up.railway.app/api/blogs/${btn.dataset.id}`,
                 {
                     method: 'DELETE',
                     headers: {
@@ -448,7 +448,7 @@ async function renderBlogDetails() {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/blogs/${encodeURIComponent(blogId)}`
+            `https://inkspace-production.up.railway.app/api/blogs/${encodeURIComponent(blogId)}`
         );
 
         const blog = await response.json();
